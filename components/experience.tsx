@@ -6,19 +6,15 @@ import { experiencesData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
 import {
+  FaAws,
   FaBuilding,
   FaGraduationCap,
   FaCalendarAlt,
   FaCode,
   FaDatabase,
   FaMapMarkerAlt,
-  FaNetworkWired,
   FaShieldAlt,
-  FaRobot,
   FaRocket,
-  FaStar,
-  FaCrown,
-  FaLightbulb,
   FaBrain,
   FaDesktop,
 } from "react-icons/fa";
@@ -29,11 +25,10 @@ import {
   SiJavascript,
   SiPython,
   SiDocker,
-  SiAmazonaws,
   SiPostgresql,
   SiNextdotjs,
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiMysql,
   SiDjango,
   SiFastapi,
@@ -43,29 +38,11 @@ import {
   SiGithubactions,
   SiDatadog,
   SiKubernetes,
+  SiClaude,
+  SiLanggraph,
+  SiLangchain,
+  SiModelcontextprotocol,
 } from "react-icons/si";
-
-const getLevelIcon = (level: string) => {
-  switch (level) {
-    case "Foundation":  return <FaLightbulb className="text-white" title="Foundation" />;
-    case "Entry Level": return <FaCode className="text-white" title="Entry Level" />;
-    case "Mid Level":   return <FaStar className="text-white" title="Mid Level" />;
-    case "Advanced":    return <FaBrain className="text-white" title="Advanced" />;
-    case "Senior":      return <FaCrown className="text-white" title="Senior" />;
-    default:            return <FaBuilding className="text-white" />;
-  }
-};
-
-const getLevelColor = (level: string) => {
-  switch (level) {
-    case "Foundation":  return "bg-gradient-to-r from-gray-500 to-gray-600";
-    case "Entry Level": return "bg-gradient-to-r from-blue-500 to-blue-600";
-    case "Mid Level":   return "bg-gradient-to-r from-blue-600 to-indigo-700";
-    case "Advanced":    return "bg-gradient-to-r from-indigo-600 to-indigo-700";
-    case "Senior":      return "bg-gradient-to-r from-indigo-700 to-purple-700";
-    default:            return "bg-gradient-to-r from-gray-500 to-gray-600";
-  }
-};
 
 const getIconForRole = (title: string) => {
   const t = title.toLowerCase();
@@ -82,7 +59,7 @@ const getTechIcon = (tech: string): JSX.Element | null => {
   const t = tech.toLowerCase();
 
   if (t.includes("html")) return <SiHtml5 className={ic} />;
-  if (t.includes("css")) return <SiCss3 className={ic} />;
+  if (t.includes("css")) return <SiCss className={ic} />;
   if (t.includes("javascript")) return <SiJavascript className={ic} />;
   if (t.includes("django")) return <SiDjango className={ic} />;
   if (t.includes("fastapi")) return <SiFastapi className={ic} />;
@@ -93,7 +70,7 @@ const getTechIcon = (tech: string): JSX.Element | null => {
   if (t.includes("typescript")) return <SiTypescript className={ic} />;
   if (t.includes("python")) return <SiPython className={ic} />;
   if (t.includes("docker")) return <SiDocker className={ic} />;
-  if (t.includes("aws")) return <SiAmazonaws className={ic} />;
+  if (t.includes("aws")) return <FaAws className={ic} />;
   if (t.includes("postgresql")) return <SiPostgresql className={ic} />;
   if (t.includes("redis")) return <SiRedis className={ic} />;
   if (t.includes("rabbitmq")) return <SiRabbitmq className={ic} />;
@@ -102,8 +79,10 @@ const getTechIcon = (tech: string): JSX.Element | null => {
   if (t.includes("datadog")) return <SiDatadog className={ic} />;
   if (t.includes("kubernetes")) return <SiKubernetes className={ic} />;
   if (t.includes("jwt")) return <FaShieldAlt className={ic} />;
-  if (t === "mcp") return <FaNetworkWired className={ic} />;
-  if (t.includes("claude")) return <FaRobot className={ic} />;
+  if (t === "mcp") return <SiModelcontextprotocol className={ic} />;
+  if (t.includes("claude")) return <SiClaude className={ic} />;
+  if (t.includes("langgraph")) return <SiLanggraph className={ic} />;
+  if (t.includes("langchain")) return <SiLangchain className={ic} />;
   if (t.includes("lang") || t.includes("ai") || t.includes("learning")) return <FaBrain className={ic} />;
   if (t.includes("database")) return <FaDatabase className={ic} />;
   return <FaCode className={ic} />;
@@ -132,13 +111,6 @@ export default function Experience() {
               >
                 <div className="absolute left-2 sm:left-6 top-6 w-4 h-4 sm:w-6 sm:h-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full border-4 border-white dark:border-gray-900 shadow-lg z-10 flex items-center justify-center">
                   <div className="w-1 h-1 sm:w-2 sm:h-2 bg-white rounded-full"></div>
-                </div>
-                
-                <div className="absolute left-0 sm:left-0 top-4 z-10 transform -translate-x-full pr-2 hidden sm:block">
-                  <div className={`${getLevelColor(item.level)} text-white px-2 sm:px-3 py-1 rounded-full text-xs font-semibold shadow-lg flex items-center space-x-1 whitespace-nowrap`}>
-                    {getLevelIcon(item.level)}
-                    <span className="hidden sm:inline">{item.level}</span>
-                  </div>
                 </div>
                 
                 <div className="ml-8 sm:ml-16">

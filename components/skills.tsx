@@ -15,8 +15,6 @@ import {
   FaLock,
   FaShieldAlt,
   FaRobot,
-  FaProjectDiagram,
-  FaLink,
   FaCode,
   FaUniversalAccess,
   FaBrain,
@@ -25,7 +23,6 @@ import {
   FaTools,
   FaDatabase,
   FaSearch,
-  FaNetworkWired,
   FaUsers,
 } from "react-icons/fa";
 import {
@@ -44,9 +41,15 @@ import {
   SiTestinglibrary,
   SiPytest,
   SiKubernetes,
-  SiOpenai,
+  SiClaude,
+  SiLanggraph,
+  SiLangchain,
+  SiModelcontextprotocol,
+  SiHuggingface,
+  SiOllama,
+  SiCursor,
+  SiGithubcopilot,
   SiGithubactions,
-  SiGithub,
   SiDatadog,
 } from "react-icons/si";
 
@@ -62,22 +65,22 @@ const categoryIconMap: Record<string, IconType> = {
 };
 
 const skillIconMap: Record<string, IconType> = {
-  "Claude": FaRobot,
-  "LangGraph": FaProjectDiagram,
-  "LangChain": FaLink,
+  "Claude": SiClaude,
+  "LangGraph": SiLanggraph,
+  "LangChain": SiLangchain,
   "LlamaIndex": FaBrain,
   "RAG & RAG Evaluation": FaSearch,
-  "MCP": FaNetworkWired,
+  "MCP": SiModelcontextprotocol,
   "Tool Calling": FaTools,
   "Multi-Agent Systems": FaUsers,
   "Guardrails": FaShieldAlt,
   "Embeddings & Vector Search": FaSearch,
   "AWS Bedrock": FaAws,
-  "OpenAI Models": SiOpenai,
+  "OpenAI Models": FaRobot,
   "ChromaDB": FaDatabase,
   "pgvector": SiPostgresql,
-  "Ollama": FaRobot,
-  "Hugging Face": FaBrain,
+  "Ollama": SiOllama,
+  "Hugging Face": SiHuggingface,
   "Python": FaPython,
   "FastAPI": SiFastapi,
   "Django": SiDjango,
@@ -106,9 +109,9 @@ const skillIconMap: Record<string, IconType> = {
   "Jest": SiJest,
   "React Testing Library": SiTestinglibrary,
   "Unit & Integration Testing": FaCode,
-  "Claude Code": FaRobot,
-  "Cursor": FaCode,
-  "GitHub Copilot": SiGithub,
+  "Claude Code": SiClaude,
+  "Cursor": SiCursor,
+  "GitHub Copilot": SiGithubcopilot,
 };
 
 export default function Skills() {
@@ -142,9 +145,6 @@ export default function Skills() {
                   <CategoryIcon className="text-white text-lg" />
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white">{group.category}</h3>
-                <span className="ml-auto text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {group.skills.length} skills
-                </span>
               </div>
               <ul className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => {

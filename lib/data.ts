@@ -5,9 +5,10 @@ import { LuGraduationCap } from "react-icons/lu";
 
 export const links = [
   { name: "Home", hash: "#home" },
+  { name: "Research", hash: "#research" },
+  { name: "Peer Review", hash: "#peer-review" },
   { name: "About", hash: "#about" },
   { name: "Projects", hash: "#projects" },
-  { name: "Research", hash: "#research" },
   { name: "Skills", hash: "#skills" },
   { name: "Experience", hash: "#experience" },
   { name: "Contact", hash: "#contact" },
@@ -20,7 +21,6 @@ export const experiencesData = [
     location: "Manhattan, NY | Hybrid",
     icon: React.createElement(FaReact),
     date: "Jun 2026 - Present",
-    level: "Senior",
     points: [
       {
         lead: "Built the Multi-Agent Onboarding Platform",
@@ -61,7 +61,6 @@ export const experiencesData = [
     location: "New York, NY | Hybrid",
     icon: React.createElement(FaReact),
     date: "Mar 2024 - May 2026",
-    level: "Senior",
     points: [
       {
         lead: "Shipped LLM assistants for employee benefits questions",
@@ -107,7 +106,6 @@ export const experiencesData = [
     location: "Kansas City, MO",
     icon: React.createElement(LuGraduationCap),
     date: "Dec 2024",
-    level: "Advanced",
     points: [
       {
         lead: "GPA 3.63/4.00.",
@@ -122,7 +120,6 @@ export const experiencesData = [
     location: "Hyderabad, India | Remote",
     icon: React.createElement(CgWorkAlt),
     date: "Feb 2022 - Jun 2023",
-    level: "Mid Level",
     points: [
       {
         lead: "Built loan origination and credit approval workflows in React and TypeScript,",
@@ -158,7 +155,6 @@ export const experiencesData = [
     location: "Hyderabad, India",
     icon: React.createElement(CgWorkAlt),
     date: "Jun 2020 - Jan 2022",
-    level: "Entry Level",
     points: [
       {
         lead: "Built multi-tenant healthcare modules and dashboards in React and TypeScript,",
@@ -188,7 +184,6 @@ export const experiencesData = [
     location: "India",
     icon: React.createElement(LuGraduationCap),
     date: "Apr 2020",
-    level: "Foundation",
     points: [
       {
         lead: "CGPA 7.5/10.",
@@ -204,7 +199,6 @@ export const projectsData = [
     title: "Multi-Agent Onboarding Platform",
     company: "CoreWeave",
     category: "Multi-Agent Systems",
-    status: "Active",
     description:
       "Designed and built the multi-agent platform that runs onboarding for every new hire and hiring manager at CoreWeave. Specialist agents split the work across documents, system access, and ramp-up planning, so each new hire gets a personal plan with next steps for their first weeks, and each manager can see where their new hire stands. The agents run on Claude and LangGraph and reach internal HR and IT systems through MCP servers, while Slack bots deliver tasks, reminders, and answers inside the tools people already use, with sensitive actions sent to a person for approval. Onboarding state and audit history live in PostgreSQL behind FastAPI services on Kubernetes, and a live dashboard shows progress, blockers, and access issues for each new hire.",
     tags: [
@@ -222,7 +216,6 @@ export const projectsData = [
     title: "AI Leave Policy Advisor",
     company: "Perky, Client: Lincoln Financial Group",
     category: "Agentic RAG",
-    status: "Shipped",
     description:
       "An AI leave advisor for an enterprise HR benefits platform that tells employees which leave they qualify for and how to apply. When an employee describes their situation, a LangGraph agent on AWS Bedrock checks it against federal FMLA rules, the leave laws of the state where they work, and company policy, then explains the result in plain language with the policy source and the steps to file. For HR, cases that once needed a manual policy lookup arrive with a cited summary ready for review, and dashboards show request volume, leave types, and the questions employees ask most.",
     tags: [
@@ -240,7 +233,6 @@ export const projectsData = [
     title: "Employee Benefits Assistant",
     company: "Perky, Client: Lincoln Financial Group",
     category: "Multi-Tenant RAG",
-    status: "Shipped",
     description:
       "LLM assistants that answer employee benefits questions only from retrieved policy text, handling thousands of employee queries each month. A multi-tenant RAG layer on ChromaDB reads policy and benefits documents, pulls out key details, and keeps each client's data isolated, with RBAC and full audit trails across three AWS environments. Runs on AWS EKS at 99.9% uptime with rolling updates, autoscaling, and health probes, shipped through Docker and GitHub Actions pipelines with automated tests and security checks.",
     tags: [
@@ -259,7 +251,6 @@ export const projectsData = [
     title: "Loan Origination & Credit Workflows",
     company: "Rapid Innovation, Client: ICICI Home Finance",
     category: "Full Stack Fintech",
-    status: "Shipped",
     description:
       "Loan origination and credit approval workflows for high-volume lending operations, built in React and TypeScript with dynamic forms, validation, and accessible dashboards. The backend runs on Node.js microservices and Django REST and GraphQL APIs secured with OAuth 2.0, JWT, and RBAC. Rebuilt the release flow around multi-stage Docker builds to cut deployment time from 6 hours to under 45 minutes, and tuned PostgreSQL query plans with Redis caching to bring dashboard load time from 8 seconds to 2.",
     tags: [
@@ -277,13 +268,46 @@ export const projectsData = [
 
 export const orcidUrl = "https://orcid.org/0009-0007-0011-4496";
 
-export const researchData = [
-  {
+export const openReviewUrl = "https://openreview.net/profile?id=~Sai_Subrahmanyam_Mahadasa1";
+
+export const researchData = {
+  benchmark: {
+    name: "visa-rules-bench",
+    summary:
+      "A benchmark of 61 questions on U.S. student and work visa rules (F-1, OPT, STEM OPT, H-1B). It measures how often language models give an outdated rule or cite the wrong source after the rules change, and how much search over dated official sources helps compared with answering from memory.",
+    githubUrl: "https://github.com/saiMahadasa/visa-rules-bench",
+    huggingFaceUrl: "https://huggingface.co/datasets/SaiMahadasa/visa-rules-bench",
+  },
+  // Placeholder until the decision on Nov 30, 2026. Set paperUrl (and update status) once it is public.
+  paper: {
     title: "When Visa Rules Change: Do Language Models Give the Rule in Force?",
     authors: "Sai Subrahmanyam Mahadasa",
-    status: "Under review",
-    venue: "AIDA2J @ JURIX 2026",
-    codeUrl: "https://github.com/saiMahadasa/visa-rules-bench",
+    status: "Under review at AIDA2J @ JURIX 2026",
+    note: "Decision expected November 30, 2026. The paper link will be added here after the decision.",
+    paperUrl: null as string | null,
+  },
+};
+
+export const researchProfiles = {
+  orcid: orcidUrl,
+  openReview: openReviewUrl,
+  huggingFace: "https://huggingface.co/SaiMahadasa",
+  github: "https://github.com/saiMahadasa",
+  linkedin: "https://www.linkedin.com/in/sai-subrahmanyam-mahadasa/",
+};
+
+export const peerReviewData = [
+  {
+    conference: "AAAI-27",
+    conferenceName: "AAAI Conference on Artificial Intelligence",
+    role: "Reviewer",
+    venues: ["FinFM Workshop", "Making Sense Workshop", "NeSy-FM Workshop"],
+  },
+  {
+    conference: "WSDM 2027",
+    conferenceName: "ACM International Conference on Web Search and Data Mining",
+    role: "Program Committee",
+    venues: ["AutoResearch4IR/RS", "Context4Agents"],
   },
 ] as const;
 

@@ -35,7 +35,10 @@ import {
   SiGraphql,
   SiDocker,
   SiPython,
-  SiOpenai,
+  SiClaude,
+  SiLanggraph,
+  SiLangchain,
+  SiModelcontextprotocol,
   SiGithubactions,
   SiGitlab,
   SiKubernetes,
@@ -71,15 +74,14 @@ export default function Projects() {
       "Kubernetes": SiKubernetes,
       "AWS": FaAws,
       "AWS Bedrock": FaAws,
-      "LangChain": FaBrain,
-      "LangGraph": FaBrain,
-      "OpenAI": SiOpenai,
-      "Claude": FaRobot,
+      "LangChain": SiLangchain,
+      "LangGraph": SiLanggraph,
+      "Claude": SiClaude,
       "ChromaDB": FaDatabase,
       "Slack API": FaSlack,
       "RAG": FaBrain,
       "Vector DB": FaDatabase,
-      "MCP": FaNetworkWired,
+      "MCP": SiModelcontextprotocol,
       "Stripe": FaLock,
       "REST APIs": FaNetworkWired,
       "S3": FaAws,
@@ -222,32 +224,6 @@ export default function Projects() {
                   </AnimatePresence>
 
                   <AnimatePresence>
-                    {!isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                          <div className="text-center">
-                            <div className="text-lg font-bold text-gray-900 dark:text-white">
-                              {project.status}
-                            </div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400">Status</div>
-                          </div>
-                          <div className="text-center">
-                            <div className="text-lg font-bold text-gray-900 dark:text-white">
-                              {project.tags.length}
-                            </div>
-                            <div className="text-xs text-gray-600 dark:text-gray-400">Technologies</div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <AnimatePresence>
                     {isExpanded && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
@@ -261,7 +237,7 @@ export default function Projects() {
                             <FaCode className="mr-2 text-gray-500 dark:text-gray-400" />
                             Technologies Used
                           </h4>
-                          <div className="grid grid-cols-2 gap-2 mb-6">
+                          <div className="grid grid-cols-2 gap-2">
                             {project.tags.map((tag, tagIndex) => {
                               const TechIcon = getTechIcon(tag);
                               return (
@@ -274,21 +250,6 @@ export default function Projects() {
                                 </div>
                               );
                             })}
-                          </div>
-                          
-                          <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                            <div className="text-center">
-                              <div className="text-lg font-bold text-gray-900 dark:text-white">
-                                {project.status}
-                              </div>
-                              <div className="text-xs text-gray-600 dark:text-gray-400">Status</div>
-                            </div>
-                            <div className="text-center">
-                              <div className="text-lg font-bold text-gray-900 dark:text-white">
-                                {project.tags.length}
-                              </div>
-                              <div className="text-xs text-gray-600 dark:text-gray-400">Technologies</div>
-                            </div>
                           </div>
                         </div>
                       </motion.div>

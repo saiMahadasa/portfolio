@@ -2,14 +2,24 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { researchData, orcidUrl } from "@/lib/data";
+import { researchData, researchProfiles } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
-import { FaBalanceScale, FaGithub, FaUser, FaUniversity } from "react-icons/fa";
-import { SiOrcid } from "react-icons/si";
+import { FaBalanceScale, FaGithub, FaRegFileAlt, FaInfoCircle, FaLinkedin } from "react-icons/fa";
+import { SiHuggingface, SiOrcid } from "react-icons/si";
+import OpenReviewLogo from "./openreview-logo";
+
+const profileLinks = [
+  { label: "ORCID", href: researchProfiles.orcid, icon: <SiOrcid className="text-[#A6CE39]" /> },
+  { label: "OpenReview", href: researchProfiles.openReview, icon: <OpenReviewLogo /> },
+  { label: "Hugging Face", href: researchProfiles.huggingFace, icon: <SiHuggingface className="text-[#FFB000]" /> },
+  { label: "GitHub", href: researchProfiles.github, icon: <FaGithub className="text-gray-900 dark:text-white" /> },
+  { label: "LinkedIn", href: researchProfiles.linkedin, icon: <FaLinkedin className="text-[#0A66C2]" /> },
+];
 
 export default function Research() {
   const { ref } = useSectionInView("Research", 0.5);
+  const { benchmark, paper } = researchData;
 
   return (
     <section
@@ -19,73 +29,114 @@ export default function Research() {
     >
       <SectionHeading>Research</SectionHeading>
 
-      <div className="space-y-6">
-        {researchData.map((paper, index) => (
-          <motion.article
-            key={paper.title}
-            className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/60 shadow-lg"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            viewport={{ once: true }}
-          >
-            <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-blue-600 to-indigo-700" />
+      <motion.article
+        className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/60 shadow-lg"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
+      >
+        <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-blue-600 to-indigo-700" />
 
-            <div className="p-6 sm:p-8 pl-8 sm:pl-10">
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center shadow-md">
-                  <FaBalanceScale className="text-white text-lg" />
-                </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-900/20 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                  {paper.status}
-                </span>
-                <span className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                  Paper
-                </span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold leading-snug text-gray-900 dark:text-white mb-4">
-                {paper.title}
-              </h3>
-
-              <div className="space-y-1.5 text-sm sm:text-base text-gray-700 dark:text-gray-300 mb-6">
-                <p className="flex items-center gap-2">
-                  <FaUser className="text-gray-400 flex-shrink-0" />
-                  {paper.authors}
-                </p>
-                <p className="flex items-center gap-2">
-                  <FaUniversity className="text-gray-400 flex-shrink-0" />
-                  <span>
-                    {paper.status} at <span className="font-semibold">{paper.venue}</span>
-                  </span>
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={paper.codeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gray-900 dark:bg-white px-4 py-2 text-sm font-semibold text-white dark:text-gray-900 shadow hover:-translate-y-0.5 hover:shadow-lg transition-all"
-                >
-                  <FaGithub />
-                  Dataset &amp; Code
-                </a>
-                <a
-                  href={orcidUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
-                >
-                  <SiOrcid className="text-[#A6CE39]" />
-                  ORCID
-                </a>
-              </div>
+        <div className="p-6 sm:p-8 pl-8 sm:pl-10">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center shadow-md">
+              <FaBalanceScale className="text-white text-lg" />
             </div>
-          </motion.article>
-        ))}
-      </div>
+            <span className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
+              Benchmark · LLM evaluation
+            </span>
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-bold leading-snug text-gray-900 dark:text-white mb-3 font-mono">
+            {benchmark.name}
+          </h3>
+          <p className="text-sm sm:text-base leading-relaxed text-gray-700 dark:text-gray-300 mb-6">
+            {benchmark.summary}
+          </p>
+
+          <div className="flex flex-wrap gap-3 mb-6">
+            <a
+              href={benchmark.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-gray-900 dark:bg-white px-4 py-2 text-sm font-semibold text-white dark:text-gray-900 shadow hover:-translate-y-0.5 hover:shadow-lg transition-all"
+            >
+              <FaGithub />
+              Code on GitHub
+            </a>
+            <a
+              href={benchmark.huggingFaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
+            >
+              <SiHuggingface className="text-[#FFB000]" />
+              Dataset on Hugging Face
+            </a>
+          </div>
+
+          <div className="rounded-xl border border-dashed border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900/40 p-4 sm:p-5">
+            <div className="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+              <FaRegFileAlt />
+              Paper
+              <span className="ml-1 rounded-full border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-900/20 px-2 py-0.5 normal-case tracking-normal font-semibold text-amber-800 dark:text-amber-300">
+                {paper.paperUrl ? "Available" : "Under review"}
+              </span>
+            </div>
+            {paper.paperUrl ? (
+              <a
+                href={paper.paperUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-700 dark:text-blue-300 hover:underline"
+              >
+                {paper.title}
+              </a>
+            ) : (
+              <p className="font-semibold text-gray-900 dark:text-white">{paper.title}</p>
+            )}
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+              {paper.authors} · {paper.status}
+            </p>
+            {!paper.paperUrl && (
+              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{paper.note}</p>
+            )}
+          </div>
+
+          <p className="mt-5 flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400">
+            <FaInfoCircle className="mt-0.5 flex-shrink-0" />
+            This is research on how language models handle changing rules. It is not legal advice, and the
+            benchmark items can go out of date.
+          </p>
+        </div>
+      </motion.article>
+
+      <motion.div
+        className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        viewport={{ once: true }}
+      >
+        <span className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 sm:mr-1">
+          Research profiles
+        </span>
+        <div className="flex flex-wrap gap-2">
+          {profileLinks.map((profile) => (
+            <a
+              key={profile.label}
+              href={profile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3.5 py-1.5 text-sm font-medium text-gray-800 dark:text-gray-100 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 transition-all"
+            >
+              {profile.icon}
+              {profile.label}
+            </a>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }
