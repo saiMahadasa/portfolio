@@ -2,47 +2,10 @@
 
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
-import {
-  FaReact,
-  FaAws,
-  FaDocker,
-  FaCode,
-  FaRocket,
-  FaUsers,
-  FaShieldAlt,
-  FaChartLine,
-  FaPython,
-  FaCertificate,
-  FaRobot,
-  FaProjectDiagram,
-} from "react-icons/fa";
-import {
-  SiTypescript,
-  SiNextdotjs,
-  SiDjango,
-  SiPostgresql,
-  SiFastapi,
-  SiNodedotjs,
-  SiKubernetes,
-} from "react-icons/si";
+import { FaCode, FaCertificate } from "react-icons/fa";
 
 export default function About() {
   const { ref } = useSectionInView("About", 0.5);
-
-  const techStack = [
-    { icon: FaRobot, name: "Claude", color: "text-purple-600 dark:text-purple-400" },
-    { icon: FaProjectDiagram, name: "LangGraph", color: "text-blue-600" },
-    { icon: FaRocket, name: "MCP", color: "text-indigo-600" },
-    { icon: FaAws, name: "AWS Bedrock", color: "text-orange-600 dark:text-orange-400" },
-    { icon: FaPython, name: "Python", color: "text-yellow-500" },
-    { icon: SiFastapi, name: "FastAPI", color: "text-teal-500" },
-    { icon: SiPostgresql, name: "PostgreSQL", color: "text-blue-600" },
-    { icon: SiNodedotjs, name: "Node.js", color: "text-green-600 dark:text-green-400" },
-    { icon: FaReact, name: "React.js", color: "text-cyan-500" },
-    { icon: SiNextdotjs, name: "Next.js", color: "text-gray-800 dark:text-gray-100" },
-    { icon: SiKubernetes, name: "Kubernetes", color: "text-blue-500" },
-    { icon: FaDocker, name: "Docker", color: "text-blue-600 dark:text-blue-300" },
-  ];
 
   const achievements = [
     {
@@ -50,29 +13,6 @@ export default function About() {
       title: "AWS Certified Generative AI Developer – Professional",
       subtitle: "Amazon Web Services, 2026",
       color: "bg-gradient-to-br from-blue-600 to-indigo-700",
-    },
-  ];
-
-  const experienceHighlights = [
-    {
-      icon: FaRobot,
-      title: "Multi-Agent Systems",
-      description: "Claude, LangGraph, MCP tool calling",
-    },
-    {
-      icon: FaShieldAlt,
-      title: "RAG & Guardrails",
-      description: "Grounded answers, human approval, audit trails",
-    },
-    {
-      icon: FaUsers,
-      title: "Full Stack Delivery",
-      description: "Secure APIs to React interfaces",
-    },
-    {
-      icon: FaChartLine,
-      title: "Cloud & DevOps",
-      description: "AWS EKS, Kubernetes, GitHub Actions",
     },
   ];
 
@@ -182,81 +122,6 @@ export default function About() {
           transition={{ delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Professional Strengths
-        </motion.h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {experienceHighlights.map((highlight, index) => (
-            <motion.div
-              key={index}
-              className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-brand border border-gray-200 dark:border-gray-700 hover:shadow-brand-lg transition-all duration-300 hover:-translate-y-2"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.05 }}
-            >
-              <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-full mb-4">
-                  <highlight.icon className="text-primary-600 dark:text-primary-400 text-xl" />
-                </div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2 text-sm">{highlight.title}</h4>
-                <p className="text-xs text-gray-600 dark:text-gray-400">{highlight.description}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-
-      <motion.div
-        className="mb-16"
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <motion.h3 
-          className="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          Technology Stack
-        </motion.h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {techStack.map((tech, index) => (
-            <motion.div
-              key={index}
-              className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-brand border border-gray-200 dark:border-gray-700 hover:shadow-brand-lg transition-all duration-300 hover:-translate-y-2 text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.08 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.05 }}
-            >
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl mx-auto mb-3 flex items-center justify-center">
-                <tech.icon className="text-xl text-white" />
-              </div>
-              <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{tech.name}</p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-      
-      <motion.div
-        className="mb-16"
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <motion.h3 
-          className="text-2xl font-bold text-center mb-8 text-gray-900 dark:text-white"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          viewport={{ once: true }}
-        >
           Certifications
         </motion.h3>
         <div className="grid gap-6 max-w-md mx-auto">
@@ -284,35 +149,6 @@ export default function About() {
         </div>
       </motion.div>
       
-      <motion.div
-        className="bg-gradient-to-r from-primary-600 to-secondary-600 rounded-3xl p-8 md:p-12 text-white shadow-brand-xl"
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <div className="text-center">
-          <FaRocket className="text-5xl mx-auto mb-6" />
-          <h3 className="text-2xl md:text-3xl font-bold mb-4">
-            Currently at CoreWeave
-          </h3>
-          <p className="text-base font-medium text-white/80 mb-4">
-            Senior AI Engineer, People Development · Manhattan, NY
-          </p>
-          <p className="text-lg md:text-xl text-primary-100 mb-6 max-w-4xl mx-auto">
-            Built the Multi-Agent Onboarding Platform that runs onboarding for every new hire and hiring manager,
-            and now apply the same agent patterns to recruiting, growth, and People operations. I own the
-            architecture for orchestration, memory, and guardrails across the team&apos;s agents, and I&apos;m building
-            an internal skill graph that matches employees to growth opportunities.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {["Claude", "LangGraph", "MCP", "Python", "FastAPI", "Next.js", "PostgreSQL + pgvector", "Kubernetes"].map((tag) => (
-              <span key={tag} className="bg-white/20 px-3 py-2 rounded-full text-sm">{tag}</span>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
       <motion.div
         className="mt-16 text-center"
         initial={{ opacity: 0, y: 60 }}

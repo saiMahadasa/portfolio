@@ -6,8 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { BsArrowRight, BsLinkedin, BsGithub } from "react-icons/bs";
 import { HiDownload, HiOutlineMail } from "react-icons/hi";
-import { FaReact, FaPython, FaAws } from "react-icons/fa";
-import { SiTypescript, SiDjango, SiFastapi, SiOrcid } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import { SiClaude, SiLanggraph, SiLangchain, SiModelcontextprotocol, SiHuggingface, SiOrcid } from "react-icons/si";
 import { useSectionInView } from "@/lib/hooks";
 import { orcidUrl } from "@/lib/data";
 import { useActiveSectionContext } from "@/context/active-section-context";
@@ -201,38 +201,38 @@ export default function Intro() {
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full p-1">
                     <div className="w-full h-full bg-white dark:bg-gray-900 rounded-full p-2">
                       <Image
-                        src="/sai.png"
+                        src="/sai.jpg"
                         alt="Sai Subrahmanyam Mahadasa"
                         fill
-                        className="rounded-full object-cover"
+                        className="rounded-full object-cover object-[center_22%]"
                         unoptimized
                         priority
                       />
                     </div>
                   </div>
                   
-                  <div className="absolute -top-6 sm:-top-8 md:-top-12 -right-6 sm:-right-8 md:-right-12 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-full flex items-center justify-center shadow-lg">
-                    <FaPython className="text-white text-xs sm:text-sm md:text-xl" />
+                  <div className="absolute -top-6 sm:-top-8 md:-top-12 -right-6 sm:-right-8 md:-right-12 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 bg-gradient-to-r from-[#D97757] to-[#C15F3C] rounded-full flex items-center justify-center shadow-lg">
+                    <SiClaude className="text-white text-xs sm:text-sm md:text-xl" title="Claude" />
                   </div>
 
                   <div className="absolute -bottom-6 sm:-bottom-8 md:-bottom-12 -left-6 sm:-left-8 md:-left-12 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 bg-gradient-to-r from-indigo-600 to-purple-700 rounded-full flex items-center justify-center shadow-lg">
-                    <SiFastapi className="text-white text-xs sm:text-sm md:text-xl" />
+                    <SiLanggraph className="text-white text-xs sm:text-sm md:text-xl" title="LangGraph" />
                   </div>
 
                   <div className="absolute top-1/2 -right-8 sm:-right-12 md:-right-16 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-gradient-to-r from-gray-700 to-gray-800 rounded-full flex items-center justify-center shadow-lg">
-                    <SiDjango className="text-white text-xs sm:text-sm md:text-lg" />
+                    <SiModelcontextprotocol className="text-white text-xs sm:text-sm md:text-lg" title="MCP" />
                   </div>
 
                   <div className="absolute top-1/2 -left-8 sm:-left-12 md:-left-16 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full flex items-center justify-center shadow-lg">
-                    <FaReact className="text-white text-xs sm:text-sm md:text-lg" />
+                    <SiLangchain className="text-white text-xs sm:text-sm md:text-lg" title="LangChain" />
                   </div>
 
                   <div className="absolute -top-4 sm:-top-6 md:-top-8 -left-4 sm:-left-6 md:-left-8 w-8 h-8 sm:w-11 sm:h-11 md:w-14 md:h-14 bg-gradient-to-r from-indigo-600 to-blue-700 rounded-full flex items-center justify-center shadow-lg">
-                    <SiTypescript className="text-white text-xs sm:text-sm md:text-lg" />
+                    <SiHuggingface className="text-white text-xs sm:text-sm md:text-lg" title="Hugging Face" />
                   </div>
 
                   <div className="absolute -bottom-4 sm:-bottom-6 md:-bottom-8 -right-4 sm:-right-6 md:-right-8 w-8 h-8 sm:w-11 sm:h-11 md:w-14 md:h-14 bg-gradient-to-r from-gray-700 to-indigo-800 rounded-full flex items-center justify-center shadow-lg">
-                    <FaAws className="text-white text-xs sm:text-sm md:text-lg" />
+                    <FaAws className="text-white text-xs sm:text-sm md:text-lg" title="AWS Bedrock" />
                   </div>
                 </div>
               </motion.div>
