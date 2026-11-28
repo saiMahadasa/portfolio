@@ -9,9 +9,9 @@ import Chatbot from "@/components/chatbot";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Sai Subrahmanyam Mahadasa | Senior AI Engineer, Agentic AI",
+  title: "Sai Subrahmanyam Mahadasa | Senior AI Engineer, Agentic AI and LLM Evaluation",
   description:
-    "Senior AI Engineer at CoreWeave with 6 years of full-stack and AI experience, building multi-agent systems for enterprise HR and financial services with Claude, LangGraph, MCP, FastAPI, and AWS Bedrock. AWS Certified Generative AI Developer – Professional.",
+    "Senior AI Engineer building agentic AI systems and LLM evaluation, with 6 years of full-stack and AI experience. Domain focus: People and HR tech, and AI for rule-based areas like U.S. immigration. Works with Claude, LangGraph, MCP, RAG, FastAPI, and AWS Bedrock.",
 };
 
 export default function RootLayout({

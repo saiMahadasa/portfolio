@@ -63,14 +63,18 @@ export default function Intro() {
               </motion.h1>
 
               <motion.div
-                className="h-8 sm:h-10 flex items-center justify-center lg:justify-start"
+                className="space-y-1.5 max-w-2xl mx-auto lg:mx-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <div className="text-lg sm:text-xl md:text-2xl font-semibold bg-gradient-to-r from-gray-700 to-gray-900 dark:from-gray-300 dark:to-gray-100 bg-clip-text text-transparent">
-                  Senior AI Engineer <span className="text-gray-400 dark:text-gray-500 font-normal">|</span> Agentic AI
-                </div>
+                <h2 className="text-lg sm:text-xl md:text-2xl font-semibold leading-snug text-gray-800 dark:text-gray-100">
+                  Senior AI Engineer building agentic AI systems and LLM evaluation.
+                </h2>
+                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
+                  <span className="font-semibold text-gray-700 dark:text-gray-300">Domain focus:</span> People and HR tech,
+                  and AI for rule-based areas like U.S. immigration.
+                </p>
               </motion.div>
 
               <motion.div

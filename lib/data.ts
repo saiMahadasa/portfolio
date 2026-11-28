@@ -6,6 +6,7 @@ import { LuGraduationCap } from "react-icons/lu";
 export const links = [
   { name: "Home", hash: "#home" },
   { name: "Research", hash: "#research" },
+  { name: "Peer Review", hash: "#peer-review" },
   { name: "About", hash: "#about" },
   { name: "Projects", hash: "#projects" },
   { name: "Skills", hash: "#skills" },
@@ -267,14 +268,32 @@ export const projectsData = [
 
 export const orcidUrl = "https://orcid.org/0009-0007-0011-4496";
 
-export const researchData = [
-  {
+export const openReviewUrl = "https://openreview.net/profile?id=~Sai_Subrahmanyam_Mahadasa1";
+
+export const researchData = {
+  benchmark: {
+    name: "visa-rules-bench",
+    summary:
+      "A benchmark of 61 questions on U.S. student and work visa rules (F-1, OPT, STEM OPT, H-1B). It measures how often language models give an outdated rule or cite the wrong source after the rules change, and how much search over dated official sources helps compared with answering from memory.",
+    githubUrl: "https://github.com/saiMahadasa/visa-rules-bench",
+    huggingFaceUrl: "https://huggingface.co/datasets/SaiMahadasa/visa-rules-bench",
+  },
+  // Placeholder until the decision on Nov 30, 2026. Set paperUrl (and update status) once it is public.
+  paper: {
     title: "When Visa Rules Change: Do Language Models Give the Rule in Force?",
     authors: "Sai Subrahmanyam Mahadasa",
-    status: "Under review",
-    venue: "AIDA2J @ JURIX 2026",
-    codeUrl: "https://github.com/saiMahadasa/visa-rules-bench",
+    status: "Under review at AIDA2J @ JURIX 2026",
+    note: "Decision expected November 30, 2026. The paper link will be added here after the decision.",
+    paperUrl: null as string | null,
   },
+};
+
+export const peerReviewData = [
+  { role: "Reviewer", venue: "FinFM Workshop @ AAAI-27" },
+  { role: "Reviewer", venue: "Making Sense Workshop @ AAAI-27" },
+  { role: "Reviewer", venue: "NeSy-FM Workshop @ AAAI-27" },
+  { role: "Program Committee", venue: "AutoResearch4IR/RS @ WSDM 2027" },
+  { role: "Program Committee", venue: "Context4Agents @ WSDM 2027" },
 ] as const;
 
 export const aiProjectsData = [
