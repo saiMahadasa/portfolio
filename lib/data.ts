@@ -288,12 +288,27 @@ export const researchData = {
   },
 };
 
+export const researchProfiles = {
+  orcid: orcidUrl,
+  openReview: openReviewUrl,
+  huggingFace: "https://huggingface.co/SaiMahadasa",
+  github: "https://github.com/saiMahadasa",
+  linkedin: "https://www.linkedin.com/in/sai-subrahmanyam-mahadasa/",
+};
+
 export const peerReviewData = [
-  { role: "Reviewer", venue: "FinFM Workshop @ AAAI-27" },
-  { role: "Reviewer", venue: "Making Sense Workshop @ AAAI-27" },
-  { role: "Reviewer", venue: "NeSy-FM Workshop @ AAAI-27" },
-  { role: "Program Committee", venue: "AutoResearch4IR/RS @ WSDM 2027" },
-  { role: "Program Committee", venue: "Context4Agents @ WSDM 2027" },
+  {
+    conference: "AAAI-27",
+    conferenceName: "AAAI Conference on Artificial Intelligence",
+    role: "Reviewer",
+    venues: ["FinFM Workshop", "Making Sense Workshop", "NeSy-FM Workshop"],
+  },
+  {
+    conference: "WSDM 2027",
+    conferenceName: "ACM International Conference on Web Search and Data Mining",
+    role: "Program Committee",
+    venues: ["AutoResearch4IR/RS", "Context4Agents"],
+  },
 ] as const;
 
 export const aiProjectsData = [

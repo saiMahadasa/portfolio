@@ -2,11 +2,20 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { researchData, orcidUrl } from "@/lib/data";
+import { researchData, researchProfiles } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
-import { FaBalanceScale, FaGithub, FaRegFileAlt, FaInfoCircle } from "react-icons/fa";
+import { FaBalanceScale, FaGithub, FaRegFileAlt, FaInfoCircle, FaLinkedin } from "react-icons/fa";
 import { SiHuggingface, SiOrcid } from "react-icons/si";
+import OpenReviewLogo from "./openreview-logo";
+
+const profileLinks = [
+  { label: "ORCID", href: researchProfiles.orcid, icon: <SiOrcid className="text-[#A6CE39]" /> },
+  { label: "OpenReview", href: researchProfiles.openReview, icon: <OpenReviewLogo /> },
+  { label: "Hugging Face", href: researchProfiles.huggingFace, icon: <SiHuggingface className="text-[#FFB000]" /> },
+  { label: "GitHub", href: researchProfiles.github, icon: <FaGithub className="text-gray-900 dark:text-white" /> },
+  { label: "LinkedIn", href: researchProfiles.linkedin, icon: <FaLinkedin className="text-[#0A66C2]" /> },
+];
 
 export default function Research() {
   const { ref } = useSectionInView("Research", 0.5);
@@ -54,7 +63,7 @@ export default function Research() {
               className="inline-flex items-center gap-2 rounded-xl bg-gray-900 dark:bg-white px-4 py-2 text-sm font-semibold text-white dark:text-gray-900 shadow hover:-translate-y-0.5 hover:shadow-lg transition-all"
             >
               <FaGithub />
-              GitHub
+              Code on GitHub
             </a>
             <a
               href={benchmark.huggingFaceUrl}
@@ -63,16 +72,7 @@ export default function Research() {
               className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
             >
               <SiHuggingface className="text-[#FFB000]" />
-              Hugging Face dataset
-            </a>
-            <a
-              href={orcidUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
-            >
-              <SiOrcid className="text-[#A6CE39]" />
-              ORCID
+              Dataset on Hugging Face
             </a>
           </div>
 
@@ -111,6 +111,32 @@ export default function Research() {
           </p>
         </div>
       </motion.article>
+
+      <motion.div
+        className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        viewport={{ once: true }}
+      >
+        <span className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 sm:mr-1">
+          Research profiles
+        </span>
+        <div className="flex flex-wrap gap-2">
+          {profileLinks.map((profile) => (
+            <a
+              key={profile.label}
+              href={profile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3.5 py-1.5 text-sm font-medium text-gray-800 dark:text-gray-100 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300 transition-all"
+            >
+              {profile.icon}
+              {profile.label}
+            </a>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }
