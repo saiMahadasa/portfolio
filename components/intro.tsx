@@ -20,8 +20,8 @@ export default function Intro() {
     <section
       ref={ref}
       id="home"
-      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-slate-900 py-8 sm:py-0 sm:pt-16 lg:pt-20"
-      style={{ marginTop: 0, marginBottom: 0, paddingBottom: 0 }}
+      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-slate-900 py-8 sm:py-0 sm:pt-16 sm:pb-20 lg:pt-20"
+      style={{ marginTop: 0, marginBottom: 0 }}
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
