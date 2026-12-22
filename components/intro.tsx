@@ -180,10 +180,10 @@ export default function Intro() {
               </a>
               <a
                 className="group inline-flex items-center gap-2 px-3 sm:px-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 text-sm font-medium text-gray-800 dark:text-gray-100"
-                href="mailto:saimahadasa1999@gmail.com"
+                href="mailto:sai@saimahadasa.com"
               >
                 <HiOutlineMail className="text-lg sm:text-xl text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                <span className="break-all">saimahadasa1999@gmail.com</span>
+                <span className="break-all">sai@saimahadasa.com</span>
               </a>
             </motion.div>
           </motion.div>

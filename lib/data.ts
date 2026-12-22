@@ -278,19 +278,24 @@ export const researchData = {
     githubUrl: "https://github.com/saiMahadasa/visa-rules-bench",
     huggingFaceUrl: "https://huggingface.co/datasets/SaiMahadasa/visa-rules-bench",
   },
-  // Placeholder until the decision on Nov 30, 2026. Set paperUrl (and update status) once it is public.
   paper: {
+    label: "Preprint, December 2026",
     title: "When Visa Rules Change: Do Language Models Give the Rule in Force?",
     authors: "Sai Subrahmanyam Mahadasa",
-    status: "Under review at AIDA2J @ JURIX 2026",
-    note: "Decision expected November 30, 2026. The paper link will be added here after the decision.",
-    paperUrl: null as string | null,
+    status: "Preprint on SSRN. Under journal review.",
+    keyFinding:
+      "After a federal court struck down a student visa rule, four free AI tools still gave the old rule in 11 of 32 answers in November 2026 and 10 of 32 in December 2026.",
+    priorVersionNote:
+      "An earlier version was accepted to the AIDA2J workshop at JURIX 2026. It was not presented.",
+    paperUrl: "https://ssrn.com/abstract=7779678",
+    dataUrl: "https://doi.org/10.5281/zenodo.25461716",
   },
 };
 
 export const researchProfiles = {
   orcid: orcidUrl,
   openReview: openReviewUrl,
+  googleScholar: "https://scholar.google.com/citations?user=CvbPjb0AAAAJ",
   huggingFace: "https://huggingface.co/SaiMahadasa",
   github: "https://github.com/saiMahadasa",
   linkedin: "https://www.linkedin.com/in/sai-subrahmanyam-mahadasa/",
@@ -301,13 +306,13 @@ export const peerReviewData = [
     conference: "AAAI-27",
     conferenceName: "AAAI Conference on Artificial Intelligence",
     role: "Reviewer",
-    venues: ["FinFM Workshop", "Making Sense Workshop", "NeSy-FM Workshop"],
-  },
-  {
-    conference: "WSDM 2027",
-    conferenceName: "ACM International Conference on Web Search and Data Mining",
-    role: "Program Committee",
-    venues: ["AutoResearch4IR/RS", "Context4Agents"],
+    venues: [
+      "AI4Research Workshop",
+      "FinFM Workshop",
+      "Making Sense Workshop",
+      "NeSy-FM Workshop",
+      "WMAC 2027 Workshop",
+    ],
   },
 ] as const;
 

@@ -5,13 +5,14 @@ import SectionHeading from "./section-heading";
 import { researchData, researchProfiles } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
-import { FaBalanceScale, FaGithub, FaRegFileAlt, FaInfoCircle, FaLinkedin } from "react-icons/fa";
-import { SiHuggingface, SiOrcid } from "react-icons/si";
+import { FaBalanceScale, FaGithub, FaRegFileAlt, FaDatabase, FaInfoCircle, FaLinkedin } from "react-icons/fa";
+import { SiGooglescholar, SiHuggingface, SiOrcid } from "react-icons/si";
 import OpenReviewLogo from "./openreview-logo";
 
 const profileLinks = [
   { label: "ORCID", href: researchProfiles.orcid, icon: <SiOrcid className="text-[#A6CE39]" /> },
   { label: "OpenReview", href: researchProfiles.openReview, icon: <OpenReviewLogo /> },
+  { label: "Google Scholar", href: researchProfiles.googleScholar, icon: <SiGooglescholar className="text-[#4285F4]" /> },
   { label: "Hugging Face", href: researchProfiles.huggingFace, icon: <SiHuggingface className="text-[#FFB000]" /> },
   { label: "GitHub", href: researchProfiles.github, icon: <FaGithub className="text-gray-900 dark:text-white" /> },
   { label: "LinkedIn", href: researchProfiles.linkedin, icon: <FaLinkedin className="text-[#0A66C2]" /> },
@@ -80,28 +81,47 @@ export default function Research() {
             <div className="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
               <FaRegFileAlt />
               Paper
-              <span className="ml-1 rounded-full border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-900/20 px-2 py-0.5 normal-case tracking-normal font-semibold text-amber-800 dark:text-amber-300">
-                {paper.paperUrl ? "Available" : "Under review"}
-              </span>
+              <span className="normal-case tracking-normal">· {paper.label}</span>
             </div>
-            {paper.paperUrl ? (
+            <a
+              href={paper.paperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-blue-700 dark:text-blue-300 hover:underline"
+            >
+              {paper.title}
+            </a>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+              {paper.authors} · {paper.status}
+            </p>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-700 dark:text-gray-300">
+              {paper.keyFinding}
+            </p>
+
+            <div className="flex flex-wrap gap-3 mt-4">
               <a
                 href={paper.paperUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-blue-700 dark:text-blue-300 hover:underline"
+                className="inline-flex items-center gap-2 rounded-xl bg-gray-900 dark:bg-white px-4 py-2 text-sm font-semibold text-white dark:text-gray-900 shadow hover:-translate-y-0.5 hover:shadow-lg transition-all"
               >
-                {paper.title}
+                <FaRegFileAlt />
+                Paper (SSRN)
               </a>
-            ) : (
-              <p className="font-semibold text-gray-900 dark:text-white">{paper.title}</p>
-            )}
-            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-              {paper.authors} · {paper.status}
+              <a
+                href={paper.dataUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-2 text-sm font-semibold text-gray-800 dark:text-gray-100 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
+              >
+                <FaDatabase className="text-gray-500 dark:text-gray-400" />
+                Code and data (Zenodo DOI)
+              </a>
+            </div>
+
+            <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">
+              {paper.priorVersionNote}
             </p>
-            {!paper.paperUrl && (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{paper.note}</p>
-            )}
           </div>
 
           <p className="mt-5 flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400">

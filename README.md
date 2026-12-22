@@ -87,7 +87,7 @@ portfolio-1/
 
 ## Contact Form
 
-The contact form is powered by Resend and sends emails to `saimahadasa1999@gmail.com`. Make sure to:
+The contact form is powered by Resend and sends emails to `sai@saimahadasa.com`. Make sure to:
 
 1. Configure your Resend API key
 2. Verify your domain in Resend (optional but recommended)
@@ -121,6 +121,6 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Contact
 
-- **Email**: saimahadasa1999@gmail.com
+- **Email**: sai@saimahadasa.com
 - **LinkedIn**: [Sai Subrahmanyam Mahadasa](https://www.linkedin.com/in/sai-subrahmanyam-mahadasa/)
 - **GitHub**: [saiMahadasa](https://github.com/saiMahadasa) 

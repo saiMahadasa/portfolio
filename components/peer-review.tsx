@@ -33,17 +33,19 @@ export default function PeerReview() {
         viewport={{ once: true }}
       >
         <span>
-          <span className="text-xl font-bold text-gray-900 dark:text-white">{totalRoles}</span> review roles
+          <span className="text-xl font-bold text-gray-900 dark:text-white">{totalRoles}</span>{" "}
+          {totalRoles === 1 ? "review role" : "review roles"}
         </span>
         <span className="hidden sm:inline h-4 w-px bg-gray-300 dark:bg-gray-600" />
         <span>
-          <span className="text-xl font-bold text-gray-900 dark:text-white">{peerReviewData.length}</span> conferences
+          <span className="text-xl font-bold text-gray-900 dark:text-white">{peerReviewData.length}</span>{" "}
+          {peerReviewData.length === 1 ? "conference" : "conferences"}
         </span>
         <span className="hidden sm:inline h-4 w-px bg-gray-300 dark:bg-gray-600" />
         <span>{peerReviewData.map((group) => group.conference).join(" · ")}</span>
       </motion.div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className={`grid gap-5 ${peerReviewData.length > 1 ? "md:grid-cols-2" : ""}`}>
         {peerReviewData.map((group, index) => {
           const style = conferenceStyles[index % conferenceStyles.length];
           const Icon = style.icon;

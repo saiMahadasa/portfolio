@@ -34,8 +34,8 @@ export default function Contact() {
       <div className="text-gray-700 -mt-6 dark:text-white/80 space-y-2">
         <p>
           Please contact me directly at{" "}
-          <a className="underline text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors" href="mailto:saimahadasa1999@gmail.com">
-            saimahadasa1999@gmail.com
+          <a className="underline text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors" href="mailto:sai@saimahadasa.com">
+            sai@saimahadasa.com
           </a>
         </p>
         <p className="flex items-center justify-center gap-2">
